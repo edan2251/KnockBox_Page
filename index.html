@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1015">
+<!-- 트레일러 교체: 아래 content에 새 MP4 파일명이나 YouTube 공유 주소를 넣습니다. 비워 두면 media/trailer.mp4를 사용합니다. -->
+<meta name="knockbox-trailer" content="">
+<meta name="description" content="두 네모의 온라인 1대1 물리 대전, KnockBox. 상대를 붙잡아 던지고, 부서진 경기장과 모놀리스의 능력을 이용하세요.">
+<title>KnockBox | 온라인 1대1 물리 대전</title>
+<link rel="icon" href="images/icon.png">
+<style>
+@font-face{font-family:BoxTitle;src:url('fonts/HSJiptokki_Black_.ttf') format('truetype');font-display:swap}
+:root{color-scheme:dark;--page:#0a1015;--ink:#f4f2ed;--muted:#b4bdc2;--gold:#ffda68;--violet:#ce60ff;--margin:clamp(22px,6.3vw,108px);--frame:1450px;--display:BoxTitle,"Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--page);scroll-padding-top:12px}
+body{margin:0;color:var(--ink);font:1rem/1.65 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+button,a{font:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}
+h1,h2,h3,p,figure{margin:0}button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.skip{position:absolute;left:1rem;top:-100px;z-index:12;padding:.5rem 1rem;background:#000}.skip:focus{top:1rem}
+.wrap{width:min(100%,var(--frame));margin-inline:auto;padding-inline:var(--margin)}
+header{background:#0b1115;border-bottom:1px solid #293036;position:relative;z-index:3}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:18px}.brand{display:flex;align-items:center}.brand img{width:118px;height:auto}
+nav{display:flex;align-items:center;gap:clamp(17px,2.8vw,44px)}nav a{font-size:.9rem;font-weight:700;display:inline-flex;align-items:center;min-height:44px}nav a:hover,.back:hover{color:var(--gold)}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#0a191a}.hero-art,.hero-shade{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.hero-art{object-fit:cover;object-position:61% 56%}
+.hero-shade{background:linear-gradient(90deg,rgba(8,19,22,.96) 0%,rgba(9,18,23,.85) 21%,rgba(9,18,23,.48) 39%,transparent 60%),linear-gradient(0deg,rgba(10,16,21,.45),transparent 18%)}
+.hero .wrap{min-height:clamp(470px,40vw,644px);display:flex;align-items:center;padding-block:54px 60px}.hero-copy{max-width:55%}
+.genre{font-weight:700;color:#d0d5d2;letter-spacing:.08em;font-size:.89rem;margin-bottom:19px}
+h1 img{display:block;width:clamp(270px,37vw,590px);height:auto;max-width:100%}
+.hook{font-family:var(--display);font-size:clamp(1.6rem,2.5vw,2.7rem);line-height:1.27;letter-spacing:-.035em;margin:20px 0 29px}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:11px}
+.cta,.trailer{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:10px 22px;gap:10px;font-weight:750;border-radius:4px;line-height:1.4}
+.cta{background:var(--gold);color:#171516;border:1px solid var(--gold)}.cta:hover{background:#ffe69a}
+.trailer{border:1px solid #818c92;color:var(--ink);background:#0e171cc7}.trailer:hover{background:#20272b;border-color:#eef0e8}.triangle{display:inline-block;width:0;height:0;border-left:9px solid currentColor;border-block:6px solid transparent}
+.story{overflow:hidden;background:#0a1015}.chapter{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.5fr);align-items:center;gap:clamp(32px,5.4vw,92px);padding-block:clamp(56px,6.8vw,105px);border-bottom:1px solid #2b333a}.chapter:last-child{border:0;padding-bottom:clamp(70px,8.5vw,132px)}
+.chapter.reverse{grid-template-columns:minmax(0,1.5fr) minmax(0,.75fr)}.chapter.reverse .copy{order:2}
+.kind{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:700;font-size:.93rem;margin-bottom:17px}
+.kind:before{content:"";width:17px;height:5px;background:currentColor;transform:skewX(-27deg)}.reverse .kind{color:#dc9cff}
+.copy h2,.monotitle h2,.outro h2{font-family:var(--display);font-weight:normal;font-size:clamp(2.3rem,4.6vw,5.1rem);letter-spacing:-.055em;line-height:1.08}
+.copy h2 span{display:block}.copy p:last-child{margin-top:23px;color:var(--muted);line-height:1.8;max-width:27em;text-wrap:pretty}
+.film{position:relative;overflow:hidden;aspect-ratio:16/9;background:#182029;border:1px solid #65707870;border-radius:3px;isolation:isolate}
+.film video{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.38);transform-origin:53% 80%}.reverse .film video{transform:scale(1.5);transform-origin:17% 85%}
+.film button{position:absolute;bottom:12px;right:12px;min-height:40px;border:1px solid #a2acb259;border-radius:3px;background:#0c121bdd;color:#fff;padding:6px 13px;font-size:.875rem;font-weight:650}
+.film button:hover{background:#222c36}.note{position:absolute;bottom:0;left:0;background:#0c121b;padding:.45rem .75rem;font-size:.875rem;color:var(--ink)}
+.outro{position:relative;text-align:center;padding:clamp(64px,8vw,112px) 20px;background:radial-gradient(ellipse at 50% 0%,#33304050,transparent 65%),#0c1116}.outro h2{font-size:clamp(2.7rem,5vw,5.1rem);margin:10px 0 24px}.outro p{color:var(--muted)}.outro .cta{padding-inline:28px}
+footer{border-top:1px solid #2d343a}.foot{display:flex;align-items:center;justify-content:space-between;min-height:70px;color:#b3bdc3;font-size:.85rem}.foot img{width:94px;opacity:.7;display:block}
+dialog{padding:0;width:min(940px,94vw);border:1px solid #57626c;background:#0c1318;color:var(--ink);border-radius:6px}dialog::backdrop{background:#04080be8}.dialogbar{display:flex;align-items:center;justify-content:space-between;padding:8px 14px}.dialogbar button{border:0;background:transparent;color:var(--ink);min-height:44px;padding-inline:10px}dialog video{display:block;width:100%;aspect-ratio:16/9;background:#07090d}
+@media(max-width:800px){.chapter,.chapter.reverse{gap:30px;grid-template-columns:1fr 1.45fr}.chapter.reverse{grid-template-columns:1.45fr 1fr}.copy h2{font-size:clamp(2.1rem,5vw,3rem)}.hero .wrap{min-height:440px}.hero-copy{max-width:58%}}
+@media(max-width:640px){.bar{min-height:56px}.brand img{width:94px}nav{gap:15px}nav a{font-size:.83rem}
+.hero .wrap{min-height:620px;min-height:clamp(520px,77svh,690px);align-items:flex-start;padding-top:35px;padding-bottom:0}.hero-copy{max-width:100%}.hero-art{inset:auto 0 0;height:61%;object-position:71% 55%}.hero-shade{background:linear-gradient(180deg,#0a181a 0%,#0a181a 34%,#0a181a00 59%,transparent 87%,#0a101569 100%)}h1 img{width:clamp(240px,73vw,380px)}.genre{font-size:.81rem;margin-bottom:13px}.hook{font-size:1.55rem;margin:12px 0 16px}.cta,.trailer{padding:9px 14px;font-size:.9rem;min-height:44px}
+.chapter,.chapter.reverse{display:flex;flex-direction:column;align-items:stretch;gap:23px;padding-block:48px}.chapter.reverse .copy{order:0}.copy h2{font-size:2.45rem}.copy h2 span{display:inline}.copy p:last-child{margin-top:12px}.kind{margin-bottom:10px}.chapter:last-child{padding-bottom:62px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}.monolith.enhanced{height:auto}.enhanced .room{position:relative}.enhanced .jump{display:none}}
+/* KnockBox vector stage */
+@font-face{font-family:BoxBody;src:url('fonts/Paperlogy_7Bold.ttf') format('truetype');font-weight:600;font-display:swap}
+.monolith{position:relative;background:#101e23}
+.room{position:relative;height:100vh;height:100svh;min-height:340px;overflow:hidden;isolation:isolate;text-align:center;background:linear-gradient(#0a1015,#13292c 78%,#1e292e 78%)}
+.stage-drawing,.stage-picks{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage-picks{pointer-events:none}.stage-pick{position:absolute;opacity:0;border:0;background:transparent;padding:0;pointer-events:none;border-radius:8% 8% 0 0}
+.monolith.ready .stage-pick{pointer-events:auto;cursor:pointer}
+.stage-pick:focus-visible{opacity:1;outline:2px dashed #f8f1cb;outline-offset:3px}
+.monotitle{position:absolute;z-index:2;top:clamp(25px,8vh,90px);left:0;right:0;pointer-events:none}
+.monotitle h2{font:normal clamp(2rem,4.2vw,4.5rem)/1.1 var(--display);letter-spacing:-.045em;color:#f6f3e9;margin:0}
+.stage-caption{position:absolute;top:78%;bottom:0;left:4%;right:4%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .18s}
+.ready .stage-caption{opacity:1}
+.stage-caption strong{font:normal clamp(1.22rem,2.1vw,2rem)/1.18 var(--display);color:#ead0f1}
+.stage-caption span{font-size:clamp(.98rem,1.25vw,1.14rem);color:#e1e8e5;max-width:32em;line-height:1.55}
+.stage-static{position:absolute;z-index:4;inset:24% 8% 6%;display:grid;align-content:center;text-align:left;background:#14262a;padding:1rem}.stage-static p{margin:0 0 1rem}
+#preview [hidden]{display:none}#youtube-player iframe{display:block;width:100%;aspect-ratio:16/9;border:0}#watch-youtube,#trailer-status{display:block;margin:10px 16px;color:#fff}
+@media(max-width:649px){.monotitle{top:clamp(32px,18svh,150px)}.stage-caption{top:66%;padding:0 4%;gap:7px}.stage-caption strong{font-size:1.4rem}.stage-caption span{font-size:1rem}}
+@media(max-height:500px) and (orientation:landscape){.room{min-height:245px}.monotitle{top:4svh}.monotitle h2{font-size:1.7rem}.stage-caption{gap:2px}.stage-caption strong{font-size:1.08rem}.stage-caption span{font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){.stage-caption{transition:none}}
+
+:root{--scene-dusk:rgb(26 24 34)}
+.room::after,.results-stage::after{
+  content:"";position:absolute;inset-inline:0;pointer-events:none;z-index:1;
+}
+.room::after{
+  bottom:0;height:21%;
+  background:linear-gradient(to bottom,transparent 0%,rgb(26 24 34 / .16) 24%,rgb(26 24 34 / .55) 54%,rgb(26 24 34 / .91) 82%,var(--scene-dusk) 100%);
+}
+.stage-caption{z-index:2}
+.results-stage::after{
+  top:0;height:22%;
+  background:linear-gradient(to bottom,var(--scene-dusk) 0%,rgb(26 24 34 / .91) 17%,rgb(26 24 34 / .50) 49%,rgb(26 24 34 / .12) 77%,transparent 100%);
+}
+@media(max-width:649px){.room::after{height:32%}.results-stage::after{height:19%}}
+#results{
+  display:grid;grid-template-rows:minmax(0,1fr) auto;padding:0;
+  height:100vh;height:100svh;min-height:390px;
+  background:#17151d;isolation:isolate;overflow:hidden;
+}
+.results-stage{position:relative;min-height:0;overflow:hidden;background:#170d1e}
+.results-still,.results-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.results-still{object-fit:contain}
+.results-canvas,.ceremony-live .results-still{display:none}
+.ceremony-live .results-canvas{display:block}
+.results-invite{
+  padding:clamp(18px,4vh,48px) 18px clamp(26px,5.5vh,64px);display:grid;justify-items:center;align-content:center;
+  background:linear-gradient(#212028,#14131a 65%,#101016);gap:clamp(11px,1.7vh,20px)
+}
+#results h2{margin:0;font-size:clamp(2rem,4.2vw,3.8rem);color:var(--ink)}
+#results .cta{min-height:46px;padding-inline:25px}
+.results-invite>*{transition:opacity .32s ease, transform .32s ease}
+.ceremony-live:not(.ceremony-complete) .results-invite:not(:focus-within)>*{opacity:0;transform:translateY(6px);pointer-events:none}
+@media(max-height:500px) and (orientation:landscape){
+  #results{min-height:310px}.results-invite{padding:10px 14px 14px;gap:8px}#results h2{font-size:1.8rem}#results .cta{min-height:40px;padding-block:6px}
+}
+@media(prefers-reduced-motion:reduce){.results-invite>*{transition:none}}
+@media(max-width:350px){header .bar{gap:8px}header nav{gap:8px}header .brand img{width:82px}}
+
+</style>
+<!-- HS집토끼체 Black (HSJiptokki Black) 1.000
+
+Copyright ⓒ Rabbit's Typo Factory All Rights Reserved.
+제작: 토끼네활자공장, 최현석 / Hyun S. Choi
+
+이 게임은 위 글꼴을 게임 화면 표시용으로 포함합니다.
+제작자 사용 조건에 따라 상업적 사용과 글꼴 파일의 수정·복제·배포가 허용되며, 글꼴 파일 자체의 유료 판매는 금지됩니다.
+이 글꼴은 SIL Open Font License로 배포되는 글꼴이 아닙니다.
+
+제작자 배포 글: https://blog.naver.com/hp0/222895286224
+ -->
+<!-- Paperlogy_OFL
+Paperlogy 4 Regular / Paperlogy 7 Bold — version 1.001
+Copyright © 2024 PT&
+Copyright © 2024 피티앤
+
+Redesigned by Lee Juim. Planned by Kim Do Gyun.
+Copyright and version above were read from the unchanged font files.
+Publisher: https://freesentation.blog/paperlogyfont
+License source: https://openfontlicense.org/documents/OFL.txt
+Retrieved: 2026-11-06
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+The official license text follows. The example copyright placeholders from
+SIL's template are replaced by the actual font copyright notice above.
+
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ -->
+</head>
+<body id="top">
+<a class="skip" href="#combat">게임플레이로 건너뛰기</a>
+<header><div class="bar wrap"><a class="brand" href="#top" aria-label="KnockBox 처음으로"><img src="images/logo.png" alt="KnockBox"></a><nav aria-label="주 메뉴"><a href="#combat">게임플레이</a><a href="#monolith">모놀리스</a><a href="https://store.onstove.com/ko/games/106761">STOVE 데모</a></nav></div></header>
+<main>
+<section class="hero" aria-labelledby="game"><img class="hero-art" src="images/cover.jpg" alt=""><div class="hero-shade"></div><div class="wrap"><div class="hero-copy">
+<p class="genre">온라인 1대1 물리 대전</p><h1 id="game"><img src="images/logo.png" alt="KnockBox"></h1>
+<p class="hook">잡았다. 벽까지 간다!</p>
+<div class="actions"><a class="cta" href="https://store.onstove.com/ko/games/106761">STOVE에서 데모 플레이</a><button class="trailer" id="open-preview" type="button"><i class="triangle" aria-hidden="true"></i>트레일러 재생</button></div>
+</div></div></section>
+<div class="story"><div class="wrap">
+<section class="chapter" id="combat" aria-labelledby="throw-title"><div class="copy"><p class="kind">잡기와 던지기</p><h2 id="throw-title"><span>붙잡고, </span><span>벽으로!</span></h2><p>상대를 낚아채고 방향을 정해 던지세요. 벽에 부딪히는 순간까지가 한 번의 공격입니다.</p></div>
+<figure class="film"><video muted loop playsinline preload="none" poster="images/grab.jpg" src="media/grab.mp4" aria-label="노란 선수가 보라 선수를 붙잡아 위로 던지는 경기 장면"></video><button type="button">영상 재생</button></figure></section>
+<section class="chapter reverse" aria-labelledby="floor-title"><div class="copy"><p class="kind">지형 파괴와 파편</p><h2 id="floor-title"><span>발판까지 </span><span>무기로.</span></h2><p>몸통박치기로 발판을 부수세요. 바닥에 남은 파편도 손에 잡히면 던질 수 있습니다.</p></div>
+<figure class="film"><video muted loop playsinline preload="none" poster="images/arena.jpg" src="media/arena.mp4" aria-label="깨진 발판 사이에서 가까이 맞붙은 두 선수의 경기 장면"></video><button type="button">영상 재생</button></figure></section>
+</div></div>
+<section class="monolith" id="monolith" aria-labelledby="mono-title">
+  <div class="room">
+    <div class="monotitle"><h2 id="mono-title">모놀리스</h2></div>
+    <canvas class="stage-drawing" aria-hidden="true"></canvas>
+    <div class="stage-picks" role="group" aria-labelledby="mono-title"><button type="button" class="stage-pick" data-i="0" aria-label="팽창 파편. 던진 파편은 날아가는 동안 계속 커집니다." aria-pressed="false"></button><button type="button" class="stage-pick" data-i="1" aria-label="유성화. 던진 상대나 파편이 처음 부딪힌 자리에서 폭발합니다." aria-pressed="true"></button><button type="button" class="stage-pick" data-i="2" aria-label="돌진 잡기. 몸통박치기가 경로에 있는 대상을 낚아채는 돌진으로 바뀝니다." aria-pressed="false"></button></div>
+    <p class="stage-caption" aria-live="polite" aria-atomic="true"><strong></strong><span></span></p>
+    <noscript><div class="stage-static"><p><strong>팽창 파편</strong><br>던진 파편은 날아가는 동안 계속 커집니다.</p><p><strong>유성화</strong><br>던진 상대나 파편이 처음 부딪힌 자리에서 폭발합니다.</p><p><strong>돌진 잡기</strong><br>몸통박치기가 경로에 있는 대상을 낚아채는 돌진으로 바뀝니다.</p></div></noscript>
+  </div>
+</section>
+<script id="stage-design" type="application/json">{"stones":[{"center":-7.5,"width":6.0,"height":15.5,"outline":[[3.0,0.0],[-3.0,0.0],[-2.6681,-14.7002],[-1.85,-15.5],[1.85,-15.5],[2.6681,-14.7002]],"rank":1,"id":1004,"title":"팽창 파편","lines":["던진 파편이","날아가는 동안","계속 부풀어 오른다"],"summary":"던진 파편은 날아가는 동안 계속 커집니다.","effects":[{"text":"커질수록 피해 증가","polarity":1},{"text":"던지는 속도 감소","polarity":2}],"icon":2,"activation":0},{"center":0.25,"width":6.5,"height":16.0,"outline":[[3.25,0.0],[-3.25,0.0],[-3.0141,-15.1001],[-2.1,-16.0],[2.1,-16.0],[3.0141,-15.1001]],"rank":0,"id":1006,"title":"유성화","lines":["던진 상대·파편이","처음 부딪힌 곳에서","쾅! 폭발한다"],"summary":"던진 상대나 파편이 처음 부딪힌 자리에서 폭발합니다.","effects":[{"text":"착탄 폭발","polarity":1}],"icon":0,"activation":2},{"center":7.5,"width":6.0,"height":15.0,"outline":[[3.0,0.0],[-3.0,0.0],[-2.716,-14.2002],[-1.9,-15.0],[1.9,-15.0],[2.716,-14.2002]],"rank":2,"id":1010,"title":"돌진 잡기","lines":["박치기가","낚아채는 돌진으로","바뀐다"],"summary":"몸통박치기가 경로에 있는 대상을 낚아채는 돌진으로 바뀝니다.","effects":[{"text":"경로의 대상 포획","polarity":1},{"text":"박치기 피해 없음","polarity":2}],"icon":1,"activation":0}],"timing":{"loserDropAt":0.32,"loserDropSeconds":0.34,"riseAt":0.76,"riseStagger":0.15,"rumbleSeconds":0.12,"riseSeconds":0.45,"grindJitter":0.08,"grindShake":0.05,"impactShake":0.35,"energyRecedeSeconds":0.3,"lightOnDelay":0.12,"litRiseSeconds":0.38,"litFallSeconds":0.2,"leanDegrees":5.0,"breath":0.025},"colors":{"body":"#272c42","rim":"#737ca0","face":"#323851","panel":"#0a0c15","nameBand":"#141726","nameText":"#e8eaed","ink":"#020304","p1Body":"#ffd466","p1Shade":"#d1ae54","p2Body":"#cb49ff","p2Shade":"#ad1fff","common":"#4F8C78","iconOnRarity":"#11141E","negative":"#FF5A63","positive":"#A6E35F","commonPattern":"#7BD4B7"},"face":{"rimWidth":0.12,"faceInset":0.38,"faceBottom":0.7,"faceTopMargin":1.35,"faceChamfer":0.5,"panelTop":5.6,"bandGap":0.25,"bandHeight":1.4,"iconGap":0.25,"stripeSpacing":1.33,"stripeWidth":0.2},"camera":{"MaxShake":0.35,"TraumaDecay":1.6,"NoiseFrequency":22.0,"beat":0.075,"kick":0.14,"kickSeconds":0.2},"actor":{"width":0.9,"points":64,"rimRatio":0.06666666666666667,"exponent":0.32,"dropHeight":21.0}}</script>
+<script id="stage-renderer">/* KnockBox — the card stage, drawn in world units with the game's authored outlines. */
+const KnockBoxStage = (() => {
+  const clamp = (n, lo=0, hi=1) => Math.max(lo,Math.min(n,hi));
+  const ease = n => { n=clamp(n); return n*n*(3-2*n); };
+  const mix = (a,b,v) => a+(b-a)*v;
+  function color(a,b,t) {
+    const p=parseInt(a.slice(1),16),q=parseInt(b.slice(1),16);
+    const rgb=[16,8,0].map(k=>Math.round(mix((p>>k)&255,(q>>k)&255,clamp(t))));
+    return 'rgb('+rgb.join(',')+')';
+  }
+  function path(c,pts) {
+    c.beginPath();c.moveTo(...pts[0]);
+    for(let i=1;i<pts.length;i++)c.lineTo(...pts[i]);
+    c.closePath();
+  }
+  function polygon(c,pts,fill){path(c,pts);c.fillStyle=fill;c.fill();}
+  function bevel(l,t,r,b,k){
+    return [[l+k,t],[r-k,t],[r,t+k],[r,b-k],[r-k,b],[l+k,b],[l,b-k],[l,t+k]];
+  }
+  function circle(c,x,y,r,fill){c.fillStyle=fill;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();}
+  function text(c,s,x,y,px,fill,title,maxWidth){
+    c.fillStyle=fill;
+    c.font=(title?'':'600 ')+px+'px '+(title?'BoxTitle, sans-serif':'BoxBody, "Malgun Gothic", sans-serif');
+    c.textAlign='center';c.textBaseline='middle';c.fillText(s,x,y,maxWidth);
+  }
+  function layout(d,w,h){
+    const small=w<650, floor=h*(small?.66:.78);
+    const u=Math.min(h*(small?.54:.57)/16, w*(small?.83:.70)/23.5);
+    const mid=w*(small?.48:.50);
+    const centers=d.stones.map(s=>mid+s.center*u);
+    const player=Math.min(w-Math.max(small?18:24,u*.88),mid+16.7*u);
+    return {w,h,u,floor,mid,centers,player,small};
+  }
+  function pose(d,s,t){
+    const r=d.timing,rumble=r.riseAt+s.rank*r.riseStagger,emerge=rumble+r.rumbleSeconds,land=emerge+r.riseSeconds;
+    const y=s.height,shake=Math.sin(t*97)*.6+Math.sin(t*151+1.3)*.4;
+    if(t<rumble)return {lower:y+4,jitter:0,energy:1};
+    if(t<emerge){
+      const a=clamp((t-rumble)/r.rumbleSeconds);
+      return {lower:mix(y+4,y-.35,1-(1-a)**2),jitter:shake*r.grindJitter*1.2,energy:1};
+    }
+    if(t<land){
+      const a=(t-emerge)/r.riseSeconds, beat=(t-emerge)/.075%1;
+      return {lower:(y-.35)*(1-a)**2.6+(beat<.35?(1-a)*.07:0),jitter:shake*r.grindJitter*(1-a*.5),energy:1};
+    }
+    const dt=t-land,k=clamp(dt/.16);
+    return {lower:.1*Math.sin(k*Math.PI)*(1-k),jitter:shake*r.grindJitter*.6*clamp(1-dt/.12),energy:1-ease(dt/r.energyRecedeSeconds)};
+  }
+  function timing(d){
+    const r=d.timing,land=r.riseAt+(d.stones.length-1)*r.riseStagger+r.rumbleSeconds+r.riseSeconds;
+    const end=Math.max(land+r.energyRecedeSeconds,land+r.lightOnDelay+.34);
+    return {light:land+r.lightOnDelay,end,rest:Math.max(end,land+1/d.camera.TraumaDecay)};
+  }
+  const cameraTracks=new WeakMap();
+  function riseBeats(d){
+    if(cameraTracks.has(d))return cameraTracks.get(d);
+    const r=d.timing,step=d.camera.beat,count=Math.max(1,Math.floor(r.riseSeconds/step));
+    const beats=[{at:r.loserDropAt+r.loserDropSeconds,amount:.14}];
+    for(const s of d.stones){
+      const rumble=r.riseAt+s.rank*r.riseStagger,emerge=rumble+r.rumbleSeconds;
+      beats.push({at:rumble,amount:r.grindShake*2.5});
+      for(let i=0;i<count;i++)beats.push({at:emerge+i*step,amount:r.grindShake*(1-.6*i/count)});
+      beats.push({at:emerge+r.riseSeconds,amount:r.impactShake,kick:true});
+    }
+    beats.sort((a,b)=>a.at-b.at);cameraTracks.set(d,beats);return beats;
+  }
+  function noiseAt(x,seed){
+    const i=Math.floor(x),f=x-i;
+    const sample=k=>{const n=Math.sin(k*127.1+seed*311.7)*43758.5453;return 2*(n-Math.floor(n))-1;};
+    return mix(sample(i),sample(i+1),f*f*f*(f*(f*6-15)+10));
+  }
+  function cameraPose(d,t){
+    const c=d.camera;
+    let trauma=0,last=0,kick=0,kickAt=-1;
+    const envelope=age=>Math.max(0,1-age/c.kickSeconds)**3;
+    for(const b of riseBeats(d)){
+      if(b.at>t)break;
+      trauma=Math.min(1,Math.max(0,trauma-(b.at-last)*c.TraumaDecay)+b.amount);
+      last=b.at;
+      if(b.kick){kick=Math.min(.22,kick*envelope(b.at-kickAt)+c.kick);kickAt=b.at;}
+    }
+    const strength=c.MaxShake*Math.max(0,trauma-(t-last)*c.TraumaDecay)**2;
+    if(!strength && (!kick || t>=kickAt+c.kickSeconds))return {x:0,y:0};
+    return {x:-strength*noiseAt(t*c.NoiseFrequency,37),y:strength*noiseAt(t*c.NoiseFrequency,71)-kick*envelope(t-kickAt)};
+  }
+  function glyph(c,icon,x,y,size,ink){
+    c.save();c.translate(x,y);c.scale(size/3,size/3);c.fillStyle=ink;c.strokeStyle=ink;
+    if(icon===0){
+      circle(c,0,0,.75,ink);
+      for(const [a,b,rot] of [[0,-1.25,0],[-1.1,.65,-120],[1.1,.65,120]]){
+        c.save();c.translate(a,b);c.rotate(rot*Math.PI/180);
+        polygon(c,[[0,-.4],[.35,.4],[-.35,.4]],ink);c.restore();
+      }
+    }else if(icon===1){
+      c.fillRect(-1,-1.1,.87,1.50);c.fillRect(.13,-1.1,.87,1.50);
+      polygon(c,[[-1,.4],[1,.4],[0,1.40]],ink);
+    }else{
+      c.beginPath();c.arc(-.25,.35,1.16,Math.PI,2*Math.PI);c.lineWidth=.27;c.stroke();
+      polygon(c,[[.63,-.96],[1.39,-1.01],[1.32,-.26]],ink);
+      c.beginPath();c.arc(-1.5,.35,.175,Math.PI,2*Math.PI);c.fill();
+    }
+    c.restore();
+  }
+  function pattern(c,activation,x,y,wide,high,time,d){
+    const r=Math.hypot(wide,high),shift=time*.45;
+    c.save();c.strokeStyle=d.colors.commonPattern;c.lineCap='butt';c.lineWidth=d.face.stripeWidth;
+    if(activation===2){
+      const reach=(wide+high)*.53;
+      for(let i=0;i<3;i++){
+        const age=(shift*Math.SQRT2/reach+i/3)%1,sz=reach*age;
+        c.globalAlpha=.84*ease(age/.15)*(1-ease(age));
+        path(c,[[x,y-sz],[x+sz,y],[x,y+sz],[x-sz,y]]);c.stroke();
+      }
+    }else{
+      c.globalAlpha=.50;
+      const period=d.face.stripeSpacing*Math.SQRT2;
+      for(let p=-2*r+(shift*Math.SQRT2)%period;p<2*r;p+=period){
+        c.beginPath();c.moveTo(x+p-r,y+r);c.lineTo(x+p+r,y-r);c.stroke();
+      }
+    }
+    c.restore();
+  }
+  function stone(c,d,s,index,v,t,clock,lit){
+    const p=pose(d,s,t),f=d.face,col=d.colors;
+    if(p.lower>=s.height+.15)return;
+    c.save();c.translate(v.centers[index]+p.jitter*v.u,v.floor+p.lower*v.u);c.scale(v.u,v.u);
+    const H=s.height, hw=s.width/2;
+    path(c,s.outline);c.clip();
+    const shade=lit*.94;
+    const paintFace=(active)=>{
+      const edge=active?'#e3adef':col.rim, body=active?'#4d354f':col.body;
+      c.fillStyle=body;c.fillRect(-hw,-H,s.width,H);
+      path(c,s.outline);c.lineWidth=f.rimWidth*2;c.strokeStyle=edge;c.stroke();
+      const btop=f.panelTop+f.bandGap+f.bandHeight, ib=btop+f.iconGap;
+      const top=-H+f.faceTopMargin, iy=-ib;
+      const panelX=hw-f.faceInset-.14;
+      polygon(c,bevel(-panelX,top,panelX,-f.faceBottom,f.faceChamfer),active?'#58405c':col.face);
+      const ileft=-panelX+.10,iright=panelX-.10,itop=top+.12;
+      c.save();path(c,bevel(ileft,itop,iright,iy,f.faceChamfer*.83));c.clip();
+      c.fillStyle=active?col.common:'#2b3540';c.fillRect(ileft,itop,iright-ileft,iy-itop);
+      const cy=(itop+iy)/2,cx=0;
+      if(active)pattern(c,s.activation,0,cy,iright-ileft,iy-itop,clock,d);
+      glyph(c,s.icon,cx,cy,Math.min(iy-itop-.4,iright-ileft)-.6,active?col.iconOnRarity:'#a7b5c1');
+      c.restore();
+      const band=-btop;
+      c.fillStyle=col.nameBand;c.fillRect(-hw,band,s.width,f.bandHeight);
+      text(c,s.title,0,band+f.bandHeight*.51,.82,active?'#f0bef7':col.nameText,true,s.width-.48);
+      polygon(c,bevel(-panelX,-f.panelTop,panelX,-f.faceBottom-.18,f.faceChamfer*.6),col.panel);
+      let line=-f.panelTop+.89;
+      for(const description of s.lines){text(c,description,0,line,.45,active?'#f2f3f4':'#b9c0c8',false,s.width-1.24);line+=.62;}
+      line=-f.panelTop+3.18;
+      for(const e of s.effects){
+        text(c,e.text,0,line,.44,active?(e.polarity===2?col.negative:col.positive):'#9ba8af',false,s.width-1.15);line+=.62;
+      }
+    };
+    paintFace(false);
+    if(shade>0){
+      c.save();c.beginPath();c.rect(-hw,-H*lit,s.width,H*lit);c.clip();paintFace(true);c.restore();
+    }
+    if(p.energy>.0001){
+      c.save();c.beginPath();c.rect(-hw,-H*p.energy,s.width,H*p.energy+.01);c.clip();
+      c.fillStyle=color(col.p2Body,'#e79eff',.12);c.fillRect(-hw,-H,s.width,H);
+      c.globalAlpha=.43;polygon(c,bevel(-hw+f.faceInset,-H+f.faceTopMargin,hw-f.faceInset,-f.faceBottom,f.faceChamfer),'#f1b0ff');c.restore();
+    }
+    c.restore();
+  }
+  const bodyContours=new WeakMap();
+  function restContour(actor){
+    if(bodyContours.has(actor))return bodyContours.get(actor);
+    const curve=n=>Math.abs(n)<1e-12?0:Math.sign(n)*Math.abs(n)**actor.exponent;
+    const points=Array.from({length:actor.points},(_,i)=>{
+      const a=i*Math.PI*2/actor.points;
+      return [curve(Math.cos(a)),curve(Math.sin(a))];
+    });
+    bodyContours.set(actor,points);return points;
+  }
+  function player(c,d,v,t,clock,lits,reduced){
+    const r=d.timing,actor=d.actor;
+    if(t<r.loserDropAt)return;
+    const fall=clamp((t-r.loserDropAt)/r.loserDropSeconds),grounded=fall===1;
+    const y=v.floor-(1-fall*fall)*actor.dropHeight*v.u,half=actor.width/2;
+    const contact=grounded?.15*Math.exp(-16*Math.max(0,t-r.loserDropAt-r.loserDropSeconds)):0;
+    let lookX=0,lookY=0,weight=0;
+    lits.forEach((lit,i)=>{
+      const dx=(v.centers[i]-v.player)/v.u,dy=(d.stones[i].height-d.face.faceTopMargin+d.face.faceBottom)*.5-half;
+      const len=Math.hypot(dx,dy);
+      lookX+=lit*dx/len;lookY+=lit*dy/len;weight+=lit;
+    });
+    const focus=clamp(weight);
+    lookX=weight?mix(-1,lookX/weight,focus):-1;lookY=weight?lookY/weight*focus:0;
+    drawSlime(c,d,v.player,y,v.u,2,grounded,contact,clock,lookX,lookY,focus,reduced);
+  }
+  function drawSlime(c,d,x,y,unit,side,grounded,contact,clock,lookX,lookY,focus,reduced){
+    const r=d.timing,actor=d.actor,half=actor.width/2;
+    const lean=focus*(-10*lookX+7*lookY);
+    const rotation=(r.leanDegrees*focus+.30*lean)*Math.PI/180;
+    const cs=Math.cos(rotation),sn=Math.sin(rotation),reach=half*1.04;
+    const breath=reduced?0:Math.sin(clock*2*Math.PI/2.6)*r.breath;
+    const points=restContour(actor).map(([x,y])=>[reach*(cs*x-sn*y),reach*(sn*x+cs*y)]);
+    const top=Math.max(...points.map(p=>p[1]));
+    const corner=clamp((1-Math.max(Math.abs(cs),Math.abs(sn)))/(1-.7071));
+    const height=2*reach-half*.065*corner;
+    for(const p of points){
+      if(grounded){
+        const above=Math.max(0,p[1]-top+height);
+        p[0]*=1+contact*(1-clamp(above/(2*reach)))*.95;
+        p[1]=above*(1-contact)*(1+breath);
+        p[0]*=1-breath*.5;
+      }else p[1]+=half;
+    }
+    c.save();c.translate(x,y);c.scale(unit,-unit);
+    const center=grounded?(reach-half*.065*corner-half*contact)*(1+breath):half;
+    const aura=c.createRadialGradient(0,center,.25,0,center,1.34);
+    aura.addColorStop(0,side===2?'rgba(188,51,242,.22)':'rgba(255,203,83,.23)');aura.addColorStop(1,'rgba(0,0,0,0)');
+    c.fillStyle=aura;c.fillRect(-1.34,center-1.34,2.68,2.68);
+    c.save();path(c,points);c.clip();c.fillStyle=side===2?color(d.colors.p2Body,d.colors.p2Shade,.53):color(d.colors.p1Body,d.colors.p1Shade,.28);c.fill();
+    c.lineJoin='round';c.lineWidth=2*actor.rimRatio*actor.width;c.strokeStyle=d.colors.ink;c.stroke();c.restore();
+    const blink=reduced?1:1-.92*Math.max(0,1-Math.abs((clock+1.83)%4.4-2.6)/.09);
+    for(const side of [-1,1]){
+      const x=lookX*.26*half+side*.17,y=center+(.20+lookY*.24+side*lean*.003)*half;
+      c.beginPath();c.ellipse(x,y,.08,.08*blink,0,0,Math.PI*2);c.fillStyle=d.colors.ink;c.fill();
+    }
+    c.restore();
+  }
+  function atmosphere(c,v,light){
+    const {w,h,floor}=v;
+    const bg=c.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#0a1015');bg.addColorStop(.55,'#10262c');bg.addColorStop(1,'#132426');
+    c.fillStyle=bg;c.fillRect(0,0,w,h);
+    c.save();c.translate(w*.52,floor*.78);c.scale(w*.64,h*.66);
+    const halo=c.createRadialGradient(0,0,0,0,0,1);
+    halo.addColorStop(0,'rgba(70,107,106,'+(.11+.23*light)+')');halo.addColorStop(1,'rgba(35,60,65,0)');
+    c.fillStyle=halo;c.fillRect(-1,-1,2,2);c.restore();
+    for(let i=0;i<39;i++){
+      const x=((i*193+107)%577)/577*w,y=((i*127+29)%397)/397*floor;
+      c.fillStyle='rgba(177,210,208,'+(.05+(i%4)*.025)+')';c.fillRect(x,y,1+i%2,1+i%2);
+    }
+  }
+  function dust(c,d,v,s,i,t){
+    const r=d.timing,start=r.riseAt+s.rank*r.riseStagger+r.rumbleSeconds;
+    for(let n=0;n<19;n++){
+      const birth=start+.075*(n%7),age=(t-birth)/(.21+(n%4)*.04);
+      if(age<0||age>=1)continue;
+      const side=n%2?1:-1;
+      const x=v.centers[i]+side*(s.width*.44+age*(.29+(n%5)*.26))*v.u;
+      const y=v.floor-v.u*(.06+Math.sin(age*Math.PI)*(.15+n%4*.09));
+      c.save();c.translate(x,y);c.rotate(age*side*2+.5);c.globalAlpha=.5*(1-age);c.fillStyle='#a5b5b4';
+      const k=v.u*(.04+(n%3)*.025);c.fillRect(-k,-k,2*k,2*k);c.restore();
+    }
+  }
+  function render(c,d,v,t,clock,active,lits,reduced=false){
+    const tt=timing(d),light=ease((t-tt.light)/.15);
+    const {w,h,floor,u}=v;
+    atmosphere(c,v,light);
+    const camera=reduced?{x:0,y:0}:cameraPose(d,t),pad=Math.ceil(u);
+    c.save();c.translate(camera.x*u,camera.y*u);
+    c.save();c.beginPath();c.rect(-pad,-pad,w+2*pad,floor+pad);c.clip();
+    d.stones.forEach((s,i)=>{
+      const lower=pose(d,s,t).lower;
+      const visible=clamp(1-lower/s.height);
+      if(!visible)return;
+      const x=v.centers[i],y=floor-s.height*u*visible, half=s.width*u/2;
+      const shoulder=s.outline.filter(p=>p[1]<-s.height+.02).map(p=>p[0]);
+      polygon(c,[[x+Math.min(...shoulder)*u,y],[x+Math.max(...shoulder)*u,y],[x+half,floor],[x-half-u*6.5*visible,floor]],'rgba(2,8,12,.32)');
+    });
+    d.stones.forEach((s,i)=>stone(c,d,s,i,v,t,clock,lits[i]));
+    d.stones.forEach((s,i)=>dust(c,d,v,s,i,t));
+    c.restore();
+    const g=c.createLinearGradient(0,floor,0,h);g.addColorStop(0,'#293438');g.addColorStop(1,'#152026');
+    c.fillStyle=g;c.fillRect(-pad,floor,w+2*pad,h-floor+pad);
+    polygon(c,[[-pad,floor],[w+pad,floor],[-pad,floor+(h-floor)*.50]],'rgba(99,121,119,.10)');
+    polygon(c,[[-pad,h+pad],[w+pad,floor+(h-floor)*.39],[w+pad,h+pad]],'rgba(4,11,16,.20)');
+    c.fillStyle=color('#505f65','#97a4a4',.3+.55*light);c.fillRect(-pad,floor,w+2*pad,Math.max(2,u*.12));
+    if(t>=d.timing.loserDropAt){
+      const contact=clamp((t-d.timing.loserDropAt)/d.timing.loserDropSeconds);
+      c.save();c.translate(v.player,floor+1);c.scale(u*(.6+.3*contact),Math.max(1,u*.09));
+      const sh=c.createRadialGradient(0,0,0,0,0,1);sh.addColorStop(0,'rgba(0,0,0,.5)');sh.addColorStop(1,'rgba(0,0,0,0)');
+      c.fillStyle=sh;c.fillRect(-1,-1,2,2);c.restore();
+    }
+    player(c,d,v,t,clock,lits,reduced);
+    c.restore();
+  }
+  return {layout,pose,timing,cameraPose,render,drawSlime};
+})();
+</script>
+
+<section class="outro" id="results" aria-label="경기 결과와 데모 플레이">
+  <div class="results-stage" role="img" aria-label="금색 P1 대 보라색 P2, 세트 점수 1 대 5. 점수판 아래 시상대에 승자 P2가 서 있습니다.">
+    <img class="results-still" src="images/results.webp" alt="" loading="lazy" decoding="async">
+    <canvas class="results-canvas" aria-hidden="true"></canvas>
+  </div>
+  <div class="results-invite">
+    <h2>한 판 붙을까요?</h2>
+    <a class="cta" href="https://store.onstove.com/ko/games/106761">STOVE에서 데모 플레이</a>
+  </div>
+</section>
+<script id="results-design" type="application/json">{"timing":{"podiumRumbleTick":60.0,"winnerDropTick":110.0,"loserDropTick":115.0,"fighterFallTicks":22.0,"fighterDropHeight":19.0,"signDropTick":146.0,"unlockTick":192.0,"signDropHeight":15.0,"signDropSpeed":30.0,"rumbleSeconds":0.12,"riseSeconds":0.45,"riseAt":0.76,"TickRate":60,"RebuildTicks":54},"podium":[[-2.2,-9.0],[2.2,-9.0],[1.95,-7.0499997],[1.5,-6.6],[-1.5,-6.6],[-1.95,-7.0499997]],"floor":-9.0,"winner":[0.0,-6.6],"loser":[5.6,-9.0],"bodies":[{"start":[-3.484,16.2],"size":[2.89467,5.2],"mass":6.0,"paths":[[[-0.4593,-2.6],[0.338,-2.6],[0.338,2.2533],[-0.0087,2.6],[-0.4593,2.6]],[[-1.4473,1.2133],[-0.4593,1.6987],[-0.4593,2.6],[-1.4473,2.1147]],[[-1.0833,-2.6],[1.2047,-2.6],[1.4473,-2.3573],[1.4473,-1.7333],[-1.326,-1.7333],[-1.326,-2.3573]]]},{"start":[3.484,16.2],"size":[3.46667,5.2],"mass":6.0,"paths":[[[-1.7333,1.8027],[1.7333,1.8027],[1.7333,2.2533],[1.3867,2.6],[-1.3867,2.6],[-1.7333,2.2533]],[[-1.7333,0.3987],[-0.936,0.3987],[-0.936,1.8027],[-1.7333,1.8027]],[[-1.7333,-0.3987],[1.7333,-0.3987],[1.7333,0.3987],[-1.7333,0.3987]],[[0.936,-1.8027],[1.7333,-1.8027],[1.7333,-0.3987],[0.936,-0.3987]],[[-1.3867,-2.6],[1.3867,-2.6],[1.7333,-2.2533],[1.7333,-1.8027],[-1.7333,-1.8027],[-1.7333,-2.2533]]]},{"start":[0.0,15.004],"size":[1.07467,1.07467],"mass":0.05,"paths":[[[-0.2773,-0.5373],[0.2773,-0.5373],[0.5373,-0.2773],[0.5373,0.2773],[0.2773,0.5373],[-0.2773,0.5373],[-0.5373,0.2773],[-0.5373,-0.2773]]]},{"start":[0.0,17.396],"size":[1.07467,1.07467],"mass":0.05,"paths":[[[-0.2773,-0.5373],[0.2773,-0.5373],[0.5373,-0.2773],[0.5373,0.2773],[0.2773,0.5373],[-0.2773,0.5373],[-0.5373,0.2773],[-0.5373,-0.2773]]]}],"ropes":[{"a":-1,"b":0,"start":[-3.484,12.5],"end":[0.0,2.59133],"length":8.708666},{"a":-1,"b":1,"start":[3.484,12.5],"end":[0.0,2.6],"length":8.7},{"a":0,"b":2,"start":[0.338,-0.0715],"end":[-0.53733,0.0],"length":3.5508876},{"a":1,"b":2,"start":[-1.73333,-0.286],"end":[0.53733,0.0],"length":1.895833},{"a":0,"b":3,"start":[0.338,2.25333],"end":[-0.53733,0.0],"length":3.5184975},{"a":1,"b":3,"start":[-1.73333,2.106],"end":[0.53733,0.0],"length":1.895833}]}</script>
+<script id="results-scene">const KnockBoxResults=(()=>{
+  const clamp=n=>Math.min(1,Math.max(0,n));
+  function anchor(body,offset){
+    if(!body)return offset;
+    const cs=Math.cos(body.angle),sn=Math.sin(body.angle);
+    return [body.x+offset[0]*cs-offset[1]*sn,body.y+offset[0]*sn+offset[1]*cs];
+  }
+  // Four rigid silhouettes and six tension-only ropes, using the result map's anchors and masses.
+  function simulateSign(d){
+    const hz=120,dt=1/hz,frames=[];
+    const bodies=d.bodies.map((b,i)=>({
+      x:b.start[0],y:b.start[1],angle:0,vx:0,vy:-d.timing.signDropSpeed,spin:[.032,-.038,.06,-.05][i],
+      massInv:1/b.mass,inertiaInv:12/(b.mass*(b.size[0]**2+b.size[1]**2))
+    }));
+    const capture=()=>bodies.map(b=>[b.x,b.y,b.angle]);
+    frames.push(capture());
+    for(let tick=0;tick<hz*4;tick++){
+      const previous=capture(),catchSpeed=[0,0];
+      for(const b of bodies){
+        b.vy-=24*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.angle+=b.spin*dt;
+      }
+      for(let pass=0;pass<9;pass++){
+        for(const rope of d.ropes){
+          const a=bodies[rope.a],b=bodies[rope.b],p=anchor(a,rope.start),q=anchor(b,rope.end);
+          const dx=q[0]-p[0],dy=q[1]-p[1],len=Math.hypot(dx,dy),error=len-rope.length;
+          if(error<=0)continue;
+          const nx=dx/len,ny=dy/len;
+          const armA=a?(p[0]-a.x)*ny-(p[1]-a.y)*nx:0;
+          const armB=(q[0]-b.x)*ny-(q[1]-b.y)*nx;
+          const denom=b.massInv+armB**2*b.inertiaInv+(a?a.massInv+armA**2*a.inertiaInv:0);
+          const amount=error/denom;
+          if(a){a.x+=nx*amount*a.massInv;a.y+=ny*amount*a.massInv;a.angle+=armA*amount*a.inertiaInv;}
+          else if(pass===0 && b.vy< -4)catchSpeed[rope.b]=-b.vy;
+          b.x-=nx*amount*b.massInv;b.y-=ny*amount*b.massInv;b.angle-=armB*amount*b.inertiaInv;
+        }
+      }
+      bodies.forEach((b,i)=>{
+        const [x,y,angle]=previous[i];
+        b.vx=(b.x-x)/dt*Math.exp(-.85*dt);b.vy=(b.y-y)/dt;
+        if(catchSpeed[i])b.vy=Math.max(b.vy,catchSpeed[i]*.14);
+        b.spin=(b.angle-angle)/dt*Math.exp(-1.9*dt);
+      });
+      frames.push(capture());
+    }
+    return age=>{
+      const sample=clamp(age/4)*(frames.length-1),index=Math.floor(sample),frac=sample-index;
+      return frames[index].map((p,i)=>{
+        const q=frames[Math.min(index+1,frames.length-1)][i];
+        return {x:p[0]+(q[0]-p[0])*frac,y:p[1]+(q[1]-p[1])*frac,angle:p[2]+(q[2]-p[2])*frac};
+      });
+    };
+  }
+  function shape(c,points){
+    c.beginPath();c.moveTo(...points[0]);for(let i=1;i<points.length;i++)c.lineTo(...points[i]);c.closePath();
+  }
+  function hull(points){
+    const sorted=points.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+    const edge=ordered=>{
+      const side=[];
+      for(const p of ordered){
+        while(side.length>=2){
+          const a=side[side.length-2],b=side[side.length-1];
+          if((b[0]-a[0])*(p[1]-a[1])>(b[1]-a[1])*(p[0]-a[0]))break;
+          side.pop();
+        }
+        side.push(p);
+      }
+      side.pop();return side;
+    };
+    return [...edge(sorted),...edge([...sorted].reverse())];
+  }
+  function drawSign(c,d,poses,stage,unit){
+    // Low, projected shadows move with their scoring bodies and stop at the arena floor.
+    c.save();c.beginPath();c.rect(-100,d.floor,200,60);c.clip();
+    poses.forEach((p,i)=>{
+      if(i>1)return;
+      const outline=d.bodies[i].paths.flat().map(v=>anchor(p,v));
+      const projected=outline.map(([x,y])=>[x*(1+(y-d.floor)/Math.max(5,25-y)),d.floor]);
+      shape(c,hull([...outline,...projected]));
+      c.fillStyle='rgba(3,1,8,.58)';c.fill();
+    });
+    c.restore();
+    c.lineCap='round';c.lineWidth=Math.max(.065,1/unit);c.strokeStyle='#63596a';
+    for(const rope of d.ropes){
+      const p=anchor(poses[rope.a],rope.start),q=anchor(poses[rope.b],rope.end);
+      c.beginPath();c.moveTo(...p);
+      if(rope.a<0){c.moveTo(p[0],p[1]+80);c.lineTo(...p);}
+      const slack=Math.max(0,rope.length-Math.hypot(q[0]-p[0],q[1]-p[1]));
+      c.quadraticCurveTo((p[0]+q[0])/2,(p[1]+q[1])/2-Math.min(slack*.55,.9),...q);c.stroke();
+    }
+    const inks=[stage.colors.p1Body,stage.colors.p2Body,'#dedce3','#dedce3'];
+    poses.forEach((p,i)=>{
+      c.save();c.translate(p.x,p.y);c.rotate(p.angle);c.fillStyle=c.strokeStyle=inks[i];
+      c.lineJoin='round';c.lineWidth=.016;
+      for(const piece of d.bodies[i].paths){shape(c,piece);c.fill();c.stroke();}
+      c.restore();
+    });
+  }
+  function render(c,w,h,d,stage,sample,time,reduced=false){
+    const r=d.timing,tick=time*r.TickRate;
+    const unit=Math.min(w/15.5,h/18.5),floor=h-unit*.55;
+    const toY=y=>floor-(y-d.floor)*unit;
+    const bg=c.createLinearGradient(0,0,0,h);
+    bg.addColorStop(0,'#26132e');bg.addColorStop(.55,'#180d20');bg.addColorStop(1,'#0d0a12');
+    c.fillStyle=bg;c.fillRect(0,0,w,h);
+    const shade=c.createRadialGradient(w*.5,h*.34,h*.15,w*.5,h*.40,Math.max(w*.65,h*.85));
+    shade.addColorStop(0,'rgba(9,4,14,0)');shade.addColorStop(1,'rgba(6,4,10,.66)');
+    c.fillStyle=shade;c.fillRect(0,0,w,h);
+    for(let i=0;i<44;i++){
+      const x=((i*241+19)%661)/661*w,y=((i*139+4)%461)/461*floor;
+      c.fillStyle='rgba(194,154,209,'+(.10+i%5*.045)+')';c.fillRect(x,y,1+i%2,1+i%2);
+    }
+    const build=clamp(tick/r.RebuildTicks);
+    const floorY=d.floor+(1-build)**3*5,groundLine=toY(floorY);
+    const drum=(tick-r.podiumRumbleTick)/r.TickRate;
+    const height=d.winner[1]-d.floor;
+    const rise=KnockBoxStage.pose({timing:{...stage.timing,riseAt:r.riseAt,riseSeconds:r.riseSeconds,rumbleSeconds:r.rumbleSeconds}},
+                                  {height,rank:0},drum+r.riseAt);
+    c.save();c.translate(w/2,toY(0));c.scale(unit,-unit);
+    if(tick>=r.signDropTick){
+      const age=(tick-r.signDropTick)/r.TickRate,poses=sample(age);
+      // The tall portrait camera can see above the game's spawn line. Extend only the airborne approach.
+      const extra=Math.max(0,toY(Math.min(...d.bodies.map(b=>b.start[1]-b.size[1]/2)))/unit+1);
+      if(extra>0){
+        const offset=extra*(1-clamp(age*r.signDropSpeed/r.signDropHeight))**2;
+        for(const p of poses)p.y+=offset;
+      }
+      drawSign(c,d,poses,stage,unit);
+    }
+    if(drum>=0){
+      c.save();c.beginPath();c.rect(-30,d.floor,60,40);c.clip();
+      c.translate(rise.jitter,-rise.lower);shape(c,d.podium);c.fillStyle='#85848e';c.fill();c.restore();
+    }
+    c.restore();
+    c.save();c.globalAlpha=build;
+    const ground=c.createLinearGradient(0,groundLine,0,Math.max(groundLine+1,h));
+    ground.addColorStop(0,'#54515b');ground.addColorStop(1,'#212028');
+    c.fillStyle=ground;c.fillRect(0,groundLine,w,h-groundLine);
+    c.fillStyle='#84818d';c.fillRect(0,groundLine,w,Math.max(1,unit*.08));c.restore();
+    for(const [side,spawn,drop,look] of [[2,d.winner,r.winnerDropTick,1],[1,d.loser,r.loserDropTick,-1]]){
+      if(tick<drop)continue;
+      const fall=clamp((tick-drop)/r.fighterFallTicks),age=(tick-drop-r.fighterFallTicks)/r.TickRate;
+      const extra=Math.max(0,toY(spawn[1]+r.fighterDropHeight)+unit*.2);
+      const x=w/2+spawn[0]*unit,y=toY(spawn[1])-(r.fighterDropHeight*unit+extra)*(1-fall*fall);
+      if(fall===1){
+        c.fillStyle='rgba(8,5,13,.42)';c.beginPath();c.ellipse(x,toY(spawn[1]),unit*.63,unit*.085,0,0,Math.PI*2);c.fill();
+      }
+      KnockBoxStage.drawSlime(c,stage,x,y,unit,side,fall===1,age>=0?.15*Math.exp(-16*age):0,time+side*.26,look,0,0,reduced);
+      if(age>=0){
+        c.save();c.globalAlpha=clamp(age/.13);c.fillStyle=side===2?stage.colors.p2Body:stage.colors.p1Body;
+        c.textAlign='center';c.textBaseline='bottom';c.font='bold '+Math.max(11,unit*.48)+'px sans-serif';
+        c.fillText('P'+side,x,y-unit*1.42);shape(c,[[x-unit*.12,y-unit*1.34],[x+unit*.12,y-unit*1.34],[x,y-unit*1.17]]);c.fill();c.restore();
+      }
+    }
+  }
+  return {simulateSign,render};
+})();
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const section=document.querySelector('#results'),arena=section.querySelector('.results-stage');
+  const canvas=arena.querySelector('canvas'),c=canvas.getContext('2d',{alpha:false});
+  if(!c)return;
+  const d=JSON.parse(document.querySelector('#results-design').textContent);
+  const stage=JSON.parse(document.querySelector('#stage-design').textContent);
+  const motion=matchMedia('(prefers-reduced-motion:reduce)'),modal=document.querySelector('#preview');
+  const sign=KnockBoxResults.simulateSign(d),reveal=d.timing.unlockTick/d.timing.TickRate,end=d.timing.signDropTick/d.timing.TickRate+4;
+  let elapsed=0,previous=null,frame=0,started=false;
+  function draw(now){
+    frame=0;
+    const box=arena.getBoundingClientRect(),visible=Math.min(box.bottom,innerHeight)-Math.max(0,box.top);
+    if(document.hidden||modal.open||visible<=0||!box.width||!box.height){previous=null;return;}
+    if(!started&&visible>=Math.min(innerHeight,box.height)*.76){started=true;previous=null;}
+    if(motion.matches){started=true;elapsed=end;}
+    if(started&&previous!==null)elapsed=Math.min(end,elapsed+(now-previous)/1000);
+    previous=started?now:null;
+    const w=box.width,h=box.height,dpr=Math.min(devicePixelRatio||1,3,Math.sqrt(16000000/(w*h)));
+    const pw=Math.max(1,Math.round(w*dpr)),ph=Math.max(1,Math.round(h*dpr));
+    if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;}
+    c.setTransform(pw/w,0,0,ph/h,0,0);
+    KnockBoxResults.render(c,w,h,d,stage,sign,elapsed,motion.matches);
+    if(elapsed>=reveal)section.classList.add('ceremony-complete');
+    if(started&&elapsed<end)frame=requestAnimationFrame(draw);
+  }
+  function refresh(){
+    if(document.hidden||modal.open)previous=null;
+    if(!frame&&!document.hidden)frame=requestAnimationFrame(draw);
+  }
+  section.querySelector('.cta').addEventListener('focus',()=>{
+    started=true;elapsed=end;section.classList.add('ceremony-complete');refresh();
+  });
+  if('IntersectionObserver' in window)new IntersectionObserver(refresh,{threshold:[0,.76,1]}).observe(arena);
+  if('ResizeObserver' in window)new ResizeObserver(refresh).observe(arena);
+  window.addEventListener('scroll',refresh,{passive:true});window.addEventListener('resize',refresh);
+  window.addEventListener('pageshow',refresh);document.addEventListener('visibilitychange',refresh);
+  modal.addEventListener('close',refresh);motion.addEventListener('change',refresh);
+  section.classList.add('ceremony-live');refresh();
+});
+</script>
+
+</main>
+<footer><div class="foot wrap"><img src="images/logo.png" alt="KnockBox"><a class="back" href="#top">처음으로</a></div></footer>
+<dialog id="preview" aria-labelledby="preview-title"><div class="dialogbar"><strong id="preview-title">KnockBox 게임플레이 트레일러</strong><button type="button" id="close-preview" autofocus>닫기</button></div><video loop playsinline controls preload="none" poster="images/trailer.jpg" aria-label="KnockBox 공식 게임플레이 트레일러"></video><div id="youtube-player"></div><a id="watch-youtube" target="_blank" rel="noopener noreferrer" hidden>YouTube에서 보기</a><p id="trailer-status" role="status" hidden></p></dialog>
+
+<script>
+(() => {
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const hover = matchMedia('(hover: hover)');
+  const modal = $('#preview'), trailer = modal.querySelector('video');
+  const embed = $('#youtube-player'), direct = $('#watch-youtube'), status = $('#trailer-status');
+  const opener = $('#open-preview'), sourceSetting = $('meta[name="knockbox-trailer"]').content.trim();
+  const clips = [];
+  function syncClips() { clips.forEach(clip => clip.sync()); }
+  function youtubeId(input) {
+    let u;
+    try { u = new URL(input); } catch { return null; }
+    const host = u.hostname.toLowerCase().replace(/^(www\.|m\.|music\.)/,'');
+    const parts = u.pathname.split('/').filter(Boolean);
+    let id = '';
+    if (host === 'youtu.be') id = parts[0];
+    if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+      id = parts[0] === 'watch' ? u.searchParams.get('v') :
+        ['embed','shorts','live'].includes(parts[0]) ? parts[1] : '';
+    }
+    return /^[A-Za-z0-9_-]{11}$/.test(id || '') ? id : null;
+  }
+  const ytId = youtubeId(sourceSetting);
+  const bundledUrl = new URL('media/trailer.mp4', document.baseURI).href;
+  opener.addEventListener('click', () => {
+    modal.showModal(); syncClips(); status.hidden = true;
+    if (ytId) {
+      trailer.hidden = true;
+      direct.href = 'https://www.youtube.com/watch?v='+ytId; direct.hidden = false;
+      const frame = document.createElement('iframe');
+      frame.title = 'KnockBox 게임플레이 트레일러';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true; frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.src = 'https://www.youtube-nocookie.com/embed/'+ytId+'?autoplay=1&loop=1&playlist='+ytId+'&playsinline=1';
+      embed.replaceChildren(frame);
+    } else {
+      if (!trailer.hasAttribute('src')) trailer.src = sourceSetting || bundledUrl;
+      trailer.currentTime = 0;
+      trailer.play().catch(() => {
+        if (!modal.open || trailer.error) return;
+        status.textContent = '플레이어의 재생 버튼을 눌러 주세요.'; status.hidden = false;
+      });
+    }
+  });
+  trailer.addEventListener('error', () => {
+    if (sourceSetting && !ytId && trailer.src !== bundledUrl) {
+      trailer.src = bundledUrl;
+      status.textContent = '교체한 영상을 열 수 없어 기본 트레일러를 재생합니다.'; status.hidden = false;
+      if (modal.open) trailer.play().catch(()=>{});
+    } else {
+      status.textContent = '이 브라우저에서 트레일러를 재생할 수 없습니다.'; status.hidden = false;
+    }
+  });
+  $('#close-preview').addEventListener('click',()=>modal.close());
+  modal.addEventListener('click',e=>{
+    if(e.target!==modal)return;
+    const r=modal.getBoundingClientRect();
+    if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)modal.close();
+  });
+  modal.addEventListener('close',()=>{
+    trailer.pause(); embed.replaceChildren(); opener.focus({preventScroll:true}); syncClips();
+  });
+  document.querySelectorAll('.film').forEach(figure=>{
+    const video=figure.querySelector('video'), button=figure.querySelector('button');
+    let visible=false, manual=false, optedIn=false, failed=false;
+    function sync(){
+      if(!visible || document.hidden || modal.open || manual || failed || (motion.matches && !optedIn)){
+        video.pause(); return;
+      }
+      video.play().catch(()=>{});
+    }
+    video.addEventListener('playing',()=>{button.textContent='일시 정지';});
+    video.addEventListener('pause',()=>{button.textContent='영상 재생';});
+    button.addEventListener('click',()=>{
+      if(!video.paused){manual=true;optedIn=false;video.pause();return;}
+      manual=false;optedIn=true;video.play().catch(()=>{});
+    });
+    video.addEventListener('error',()=>{
+      failed=true;button.hidden=true;
+      const note=document.createElement('span');note.className='note';note.textContent='경기 스틸';figure.append(note);
+    });
+    new IntersectionObserver(entries=>{
+      visible=entries[entries.length-1].intersectionRatio>=.4;sync();
+    },{threshold:[0,.4]}).observe(figure);
+    clips.push({sync,reduce(){optedIn=false;sync();}});
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)trailer.pause();syncClips();});
+
+  const track=$('#monolith'),room=track.querySelector('.room');
+  const drawing=track.querySelector('canvas'),ctx=drawing.getContext('2d',{alpha:false});
+  const picks=[...track.querySelectorAll('.stage-pick')];
+  const caption=track.querySelector('.stage-caption'), name=caption.querySelector('strong'), effect=caption.querySelector('span');
+  const design=JSON.parse($('#stage-design').textContent), times=KnockBoxStage.timing(design);
+  let view, pixelRatio=0, frame=0, lastDraw=-1, entrance=0, selected=1, ready=false;
+  let clock=0, force=true, started=false;
+  const lit=[0,0,0];
+  function describe(){
+    const s=design.stones[selected];
+    name.textContent=s.title;effect.textContent=s.summary;
+  }
+  function requestDraw(){
+    force=true;
+    if(document.hidden || modal.open)lastDraw=-1;
+    if(!document.hidden && !frame)frame=requestAnimationFrame(paint);
+  }
+  function geometry(){
+    const w=drawing.clientWidth,h=drawing.clientHeight;
+    if(!(w>0 && h>0))return false;
+    const dpr=Math.min(window.devicePixelRatio || 1,4,Math.sqrt(24000000/(w*h)));
+    if(view && view.w===w && view.h===h && dpr===pixelRatio)return true;
+    view=KnockBoxStage.layout(design,w,h);pixelRatio=dpr;
+    drawing.width=Math.round(w*dpr);drawing.height=Math.round(h*dpr);
+    ctx.setTransform(drawing.width/w,0,0,drawing.height/h,0,0);
+    picks.forEach((button,i)=>{
+      const s=design.stones[i],width=s.width*view.u;
+      Object.assign(button.style,{left:(view.centers[i]-width/2)+'px',top:(view.floor-s.height*view.u)+'px',width:width+'px',height:s.height*view.u+'px'});
+    });
+    return true;
+  }
+  function paint(now){
+    frame=0;
+    const rect=room.getBoundingClientRect();
+    const overlap=Math.min(rect.bottom,innerHeight)-Math.max(rect.top,0);
+    if(overlap<=0 || document.hidden || modal.open || !geometry()){lastDraw=-1;return;}
+    // Start when the stage floor is in view. Later scrolling never rewinds the entrance.
+    const triggerCoverage=view.floor/view.h+.02;
+    if(!started && (overlap>=Math.min(rect.bottom-rect.top,innerHeight)*triggerCoverage || motion.matches)){
+      started=true;lastDraw=-1;
+    }
+    if(lastDraw<0 || force || now-lastDraw>=1000/60-1){
+      const delta=lastDraw<0?0:Math.max(0,(now-lastDraw)/1000);
+      lastDraw=now;force=false;
+      if(motion.matches)entrance=times.rest;
+      else if(started)entrance=Math.min(times.rest,entrance+delta);
+      const settled=entrance>=times.light;
+      if(settled!==ready){
+        ready=settled;track.classList.toggle('ready',ready);
+        caption.setAttribute('aria-hidden',String(!ready));
+      }
+      if(started && !motion.matches)clock+=delta;
+      lit.forEach((value,i)=>{
+        const target=ready && i===selected?1:0;
+        if(motion.matches || !ready)lit[i]=target;
+        else{
+          const step=delta/(target?design.timing.litRiseSeconds:design.timing.litFallSeconds);
+          lit[i]=value+Math.sign(target-value)*Math.min(step,Math.abs(target-value));
+        }
+      });
+      KnockBoxStage.render(ctx,design,view,entrance,clock,selected,lit,motion.matches);
+    }
+    if(started && !motion.matches)frame=requestAnimationFrame(paint);
+  }
+  function choose(i){
+    if(!ready || i===selected)return;
+    selected=i;picks.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));describe();requestDraw();
+  }
+  function exposeForKeyboard(){
+    if(ready)return;
+    const rect=room.getBoundingClientRect();
+    if(rect.top>0 || rect.bottom<Math.min(innerHeight,room.offsetHeight))room.scrollIntoView({block:'center',behavior:'instant'});
+    started=true;entrance=times.rest;lastDraw=-1;
+    if(frame){cancelAnimationFrame(frame);frame=0;}
+    force=true;paint(performance.now());
+  }
+  picks.forEach((button,i)=>{
+    button.addEventListener('pointerenter',e=>{if(hover.matches && e.pointerType!=='touch')choose(i);});
+    button.addEventListener('click',()=>choose(i));
+    button.addEventListener('focus',()=>{if(button.matches(':focus-visible'))exposeForKeyboard();choose(i);});
+    button.addEventListener('keydown',e=>{
+      const next={ArrowLeft:(i+picks.length-1)%picks.length,ArrowRight:(i+1)%picks.length,Home:0,End:picks.length-1}[e.key];
+      if(next!==undefined){e.preventDefault();picks[next].focus({preventScroll:true});}
+    });
+  });
+  track.classList.add('enhanced');describe();caption.setAttribute('aria-hidden','true');
+  if(!ctx){
+    const fallback=document.createElement('div');fallback.className='stage-static';
+    design.stones.forEach(s=>{const p=document.createElement('p');p.textContent=s.title+' · '+s.summary;fallback.append(p);});
+    room.replaceChildren(fallback);
+  }else{
+    if('ResizeObserver' in window)new ResizeObserver(requestDraw).observe(room);
+    new IntersectionObserver(requestDraw,{threshold:[0,.68,.8,1]}).observe(room);
+    window.addEventListener('scroll',requestDraw,{passive:true});window.addEventListener('resize',requestDraw);
+    window.addEventListener('pageshow',requestDraw);document.addEventListener('visibilitychange',requestDraw);
+    modal.addEventListener('close',requestDraw);
+    if(document.fonts)Promise.all([document.fonts.load('20px BoxTitle'),document.fonts.load('600 16px BoxBody')]).then(requestDraw);
+    requestDraw();
+  }
+  motion.addEventListener('change',()=>{clips.forEach(clip=>clip.reduce());requestDraw();});
+})();
+
+</script>
+</body>
+</html>
